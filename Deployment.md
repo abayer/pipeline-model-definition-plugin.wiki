@@ -93,7 +93,7 @@ pipeline {
          }
 
          stage('Sanity check') {
-             input 'Does the staging environment look ok?'
+             input "Does the staging environment for ${env.APP_NAME} look ok?"
          }
 
          stage('Deploy - Production') {
