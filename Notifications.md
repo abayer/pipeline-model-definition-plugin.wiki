@@ -3,7 +3,7 @@ email, hip chat, slack, IRC
 The notifications section of a pipeline defines both where to send a notification, and on what event: 
 
 ```
-    notifications {
+    postBuild {
         always {
             echo "I HAVE FINISHED"
         }
@@ -22,7 +22,7 @@ The notifications section of a pipeline defines both where to send a notificatio
 As notifications are steps, making use of Jenkins plugins to send them is doable. In this example, using email: 
 
 ```
-    notifications {
+    postBuild {
         success {
             mail to:"me@example.com", subject:"SUCCESS: ${currentBuild.fullDisplayName}", body: "Yay, we passed."
         }
