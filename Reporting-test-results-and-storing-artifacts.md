@@ -20,6 +20,21 @@ postBuild {
 }
 ```
 
+You can also run actions, such as notifications, artifact archiving, or any arbitrary step, after individual stages:
+
+```
+stage('some-stage') {
+    steps {
+        sh 'do-something.sh'
+    }
+    post {
+        failure {
+            sh 'rollback.sh'
+        }
+    }
+}
+```
+
 A more complete example: 
 
 ```
@@ -28,7 +43,9 @@ pipeline {
     agent docker:"java"
     stages {
         stage("build") {
-            sh 'mvn clean install -Dmaven.test.failure.ignore=true'
+            steps {
+                sh 'mvn clean install -Dmaven.test.failure.ignore=true'
+            }
         }
     }
 

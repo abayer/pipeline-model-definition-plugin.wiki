@@ -15,13 +15,15 @@ pipeline {
     agent label:'master'
     stages {
        stage('build') {
-          sh 'echo step1'
-          sh 'echo step2'
-          sh '''
-             echo 'Multiline'
-             echo 'Example'
-          '''
-          echo 'not using shell'
+          steps {
+             sh 'echo step1'
+             sh 'echo step2'
+             sh '''
+                echo 'Multiline'
+                echo 'Example'
+             '''
+             echo 'not using shell'
+          }
        }
     }
 }
@@ -36,13 +38,15 @@ pipeline {
     agent label:'master'
     stages {
        stage('build') {
-          bat 'echo step1'
-          bat 'echo step2'
-          bat '''
-             echo 'Multiline'
-             echo 'Example'
-          '''
-          echo 'not using shell'
+          steps {
+             bat 'echo step1'
+             bat 'echo step2'
+             bat '''
+                echo 'Multiline'
+                echo 'Example'
+             '''
+             echo 'not using shell'
+          }
        }
     }
 }
@@ -58,12 +62,14 @@ pipeline {
      agent label:'master'
      stages {
          stage('deploy') {
-             retry(3) {
-                sh 'echo deploying...'
+             steps {
+                 retry(3) {
+                    sh 'echo deploying...'
+                 }
+                 timeout(time: 3, unit: 'MINUTES') {
+                    sh 'echo checking health...' 
+                 }            
              }
-             timeout(time: 3, unit: 'MINUTES') {
-                sh 'echo checking health...' 
-             }            
          }
      }
 }
@@ -93,7 +99,9 @@ pipeline {
     agent label:'master'
     stages {
        stage('test') {
-          sh 'fail me please'
+          steps {
+             sh 'fail me please'
+          }
        }
     }
 

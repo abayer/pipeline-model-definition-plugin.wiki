@@ -17,14 +17,16 @@ pipeline {
     agent label:''
     stages {
         stage("test") {
-            parallel (
-                "Firefox" : {
-                    sh "echo testing FFX"
-                    sh "echo more steps"
-                },
-                "Chrome" : {
-                    sh "echo testing Chrome"
-                    sh "echo more steps"
+            steps {
+                parallel (
+                    "Firefox" : {
+                        sh "echo testing FFX"
+                        sh "echo more steps"
+                    },
+                    "Chrome" : {
+                        sh "echo testing Chrome"
+                        sh "echo more steps"
+                    }
                 }
             )
         }
@@ -52,20 +54,22 @@ pipeline {
     agent none
     stages {
         stage("distribute") {
-            parallel (
-                "windows" : {
-                    node('windows') {
-                        bat "print from windows"    
-                    }
-                },
-                "mac" : {
-                    node('osx') {
-                        sh "echo from mac"    
-                    }
-                },
-                "linux" : {
-                    node('linux') {
-                        sh "echo from linux"    
+            steps {
+                parallel (
+                    "windows" : {
+                        node('windows') {
+                            bat "print from windows"    
+                        }
+                    },
+                    "mac" : {
+                        node('osx') {
+                            sh "echo from mac"    
+                        }
+                    },
+                    "linux" : {
+                        node('linux') {
+                            sh "echo from linux"    
+                        }
                     }
                 }                
             )

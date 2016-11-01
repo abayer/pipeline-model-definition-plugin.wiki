@@ -1,5 +1,6 @@
 **Documentation**
 * [Getting Started](getting started)
+* [Version History and Changes](Version-History-and-Changes)
 * [Running multiple steps](Running-multiple-steps)
 * [Controlling your build environment](Controlling-your-build-environment)
 * [Environment variables](Environment-variables)
@@ -7,6 +8,7 @@
 * [Notifications](Notifications)
 * [Deployment](Deployment)
 * [Parallelism](Parallelism)
+* [Triggers, Parameters and Job Properties](Triggers-parameters-and-job-properties)
 
 **Examples**
 * [Using multiple steps, stages and notifications](Using-multiple-steps,-stages-and-notifications)

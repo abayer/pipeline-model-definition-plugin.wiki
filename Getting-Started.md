@@ -10,8 +10,10 @@ pipeline {
   agent docker:'maven:3.3.3'
   stages {
     stage('build') {
-      sh 'mvn --version'
-      sh 'mvn install'
+      steps {
+        sh 'mvn --version'
+        sh 'mvn install'
+      }
     }
   }
 }
@@ -24,9 +26,11 @@ pipeline {
   agent docker:'node:6.3'
   stages {
     stage('build') {
-      sh 'npm --version'
-      sh 'npm install'
-      sh 'npm test'
+      steps {
+        sh 'npm --version'
+        sh 'npm install'
+        sh 'npm test'
+      }
     }
   }
 }
@@ -39,8 +43,10 @@ pipeline {
   agent docker:'ruby:2.1'
   stages {
     stage('build') {
-      sh 'ruby --version'
-      sh 'bundle install'
+      steps {
+        sh 'ruby --version'
+        sh 'bundle install'
+      }
     }
   }
 }
@@ -52,8 +58,10 @@ pipeline {
   agent docker:'python:3.5.1'
   stages {
     stage('build') {
-      sh 'pip --version'
-      sh 'python --version'
+      steps {
+        sh 'pip --version'
+        sh 'python --version'
+      }
     }
   }
 }
@@ -66,7 +74,9 @@ pipeline {
   agent docker:'php'
   stages {
     stage('build') {
-      sh 'php --version'    
+      steps {
+        sh 'php --version'    
+      }
     }
   }
 }

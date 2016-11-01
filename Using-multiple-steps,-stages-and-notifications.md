@@ -12,9 +12,11 @@ pipeline {
 
     stages {
         stage("build") {
-            sh 'echo "path: ${PATH}"'
-            sh 'echo "M2_HOME: ${M2_HOME}"'
-            sh 'mvn clean install -Dmaven.test.failure.ignore=true'
+            steps {
+                sh 'echo "path: ${PATH}"'
+                sh 'echo "M2_HOME: ${M2_HOME}"'
+                sh 'mvn clean install -Dmaven.test.failure.ignore=true'
+            }
         }
     }
 

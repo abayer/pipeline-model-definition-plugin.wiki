@@ -1,5 +1,5 @@
 In the quick start examples, you will have seen the `agent` directive in use. 
-This specifies where and how Jenkins will run your build. 
+This specifies where and how Jenkins will run your build. This is required at the top level, and can also be used to override the top level `agent` settings for individual stages.
 
 There are really 3 ways to use this (from quickest to most powerful): 
 
@@ -12,7 +12,9 @@ pipeline {
     agent docker: 'node'
     stages {
         stage("testing 123") {
-            sh 'node --version'
+            steps {
+                sh 'node --version'
+            }
         }
     }
 }
@@ -29,7 +31,9 @@ pipeline {
     agent label: 'master'
     stages {
         stage('testing 123') {
-            sh 'echo hello from master node'
+            steps {
+                sh 'echo hello from master node'
+            }
         }
     }
 }
@@ -45,16 +49,20 @@ pipeline {
     agent none
     stages {
         stage('say hi') {
-            echo "I don't need no node"
+            steps {
+                echo "I don't need no node"
+            }
         }
         stage('build') {
-            node('master') {
+             agent label:'master'
+             steps {   
                 checkout scm
                 sh 'echo from master'
             }
         }
         stage('deploy') {
-            node('deploy-host') {
+            agent label:'deploy-host'
+            steps {
                 sh './deploy-code-here'
             }
         }

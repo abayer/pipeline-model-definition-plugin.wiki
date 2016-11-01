@@ -10,14 +10,20 @@ pipeline {
      agent docker:'node'
      stages {
          stage('build') {
-             sh 'echo building...'
+             steps {
+                 sh 'echo building...'
+             }
          }
          stage('test') {
-             sh 'echo testing...'
+             steps {
+                 sh 'echo testing...'
+             }
          }
          stage('deploy') {
-             retry(3) {
-                sh 'echo deploying...'
+             steps {
+                 retry(3) {
+                     sh 'echo deploying...'
+                 }
              }
          }
      }
@@ -40,9 +46,11 @@ This gives it 5 chances to get it right, but in 3 minutes (if your app isn't dep
 You can also sleep between steps: 
 ```
     stage('deploy') {
-        sh 'echo deploying...'
-        sleep 30
-        sh 'echo 30 seconds should be long enough'
+        steps {
+            sh 'echo deploying...'
+            sleep 30
+            sh 'echo 30 seconds should be long enough'
+        }
     }
 ```
 Default is in seconds. 
@@ -54,20 +62,28 @@ One useful way to use stages is to have them represent deployment environments:
 
 ```
 pipeline {
-     agent label:''
+     agent any
      stages {
          stage('Build') {
-             sh 'echo building...'
+             steps {
+                 sh 'echo building...'
+             }
          }
          stage('Test') {
-             sh 'echo testing...'
+             steps {
+                 sh 'echo testing...'
+             }
          }
          stage('Deploy - Staging') {
-             sh 'echo deploying to staging...'
-             sh 'echo smoke tests...'
+             steps {
+                 sh 'echo deploying to staging...'
+                 sh 'echo smoke tests...'
+             }
          }
          stage('Deploy - Production') {
-             sh 'echo deploying to production...'
+             steps {
+                 sh 'echo deploying to production...'
+             }
          }
      }
 }
@@ -86,18 +102,22 @@ pipeline {
      stages {
 
          stage('Deploy - Staging') {
-             node('master') {
+             agent label:'master'
+             steps {
                 checkout scm
                 sh 'echo deploying $APP_NAME to staging...'
              }             
          }
 
          stage('Sanity check') {
-             input "Does the staging environment for ${env.APP_NAME} look ok?"
+             steps {
+                 input "Does the staging environment for ${env.APP_NAME} look ok?"
+             }
          }
 
          stage('Deploy - Production') {
-             node('master') {
+             agent label:'master'
+             steps {
                  sh 'echo deploying $APP_NAME to production'
              }             
          }
