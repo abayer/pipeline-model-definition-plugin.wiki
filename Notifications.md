@@ -1,24 +1,6 @@
 email, hip chat, slack, IRC
 
-The notifications section of a pipeline defines both where to send a notification, and on what event: 
-
-```
-    postBuild {
-        always {
-            echo "I HAVE FINISHED"
-        }
-        success {
-            echo "MOST DEFINITELY FINISHED"
-        }
-        failure {
-            echo "I FAILED"
-        }
-        changed {
-            echo "Things were different before..."
-        }
-    }
-```
-
+The `postBuild` section of a pipeline can define both where to send a notification, and on what event.
 As notifications are steps, making use of Jenkins plugins to send them is doable. In this example, using email: 
 
 ```
