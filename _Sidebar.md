@@ -9,6 +9,7 @@
 * [Deployment](Deployment)
 * [Parallelism](Parallelism)
 * [Triggers, Parameters and Job Properties](Triggers-parameters-and-job-properties)
+* [Wrappers](Wrappers)
 
 **Examples**
 * [Using multiple steps, stages and notifications](Using-multiple-steps,-stages-and-notifications)
